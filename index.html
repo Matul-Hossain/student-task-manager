@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <h1>Student Task Manager</h1>
+      <p class="description">
+        Plan your studies, add your tasks, and keep track of everything you have completed.
+      </p>
+    </header>
+
+    <section class="add-task">
+      <input type="text" id="taskInput" placeholder="Enter a new task...">
+      <button id="addBtn">Add Task</button>
+    </section>
+    <p id="message" class="message"></p>
+
+    <section class="task-section">
+      <h2>My Tasks</h2>
+      <ul id="taskList">
+        <li class="task">
+          <label><input type="checkbox"> <span class="task-text">Submit Software Project III lab report</span></label>
+        </li>
+        <li class="task">
+          <label><input type="checkbox"> <span class="task-text">Prepare for the Artificial Intelligence exam</span></label>
+        </li>
+        <li class="task completed">
+          <label><input type="checkbox" checked> <span class="task-text">Complete the HTML and CSS practice</span></label>
+        </li>
+      </ul>
+      <p id="counter" class="counter"></p>
+    </section>
+
+    <footer>
+      <p>Software Project III &bull; Student Task Manager</p>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

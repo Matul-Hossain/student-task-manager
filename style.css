@@ -1,0 +1,197 @@
+/* ===== Student Task Manager - Lab 3 styles (Responsive) ===== */
+
+* {
+  box-sizing: border-box;          /* padding never adds to the width */
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #eef1f8;
+  color: #2d3142;
+  margin: 0;
+  padding: 40px 15px;
+}
+
+/* Flexible container: fills small screens, stops growing at 640px */
+.container {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  padding: 30px 35px;
+  border-radius: 14px;
+  border: 1px solid #d9deee;
+  box-shadow: 0 6px 18px rgba(60, 70, 120, 0.12);
+}
+
+header {
+  text-align: center;
+  border-bottom: 2px solid #e4e8f5;
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+}
+
+h1 {
+  font-size: 30px;
+  color: #3f4fb3;
+  margin: 0 0 8px 0;
+}
+
+.description {
+  font-size: 15px;
+  color: #6b7190;
+  margin: 0;
+}
+
+/* ----- Add task area: Flexbox ----- */
+.add-task {
+  display: flex;                   /* input and button in one row */
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+#taskInput {
+  flex: 1;                         /* input takes all remaining space */
+  min-width: 0;
+  padding: 11px 14px;
+  font-size: 16px;
+  border: 2px solid #c9d0ea;
+  border-radius: 8px;
+  outline: none;
+}
+
+#taskInput:focus {
+  border-color: #3f4fb3;
+}
+
+#addBtn {
+  padding: 12px 22px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: #3f4fb3;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+#addBtn:hover {
+  background-color: #2f3d94;
+}
+
+/* ----- Task list ----- */
+h2 {
+  font-size: 20px;
+  margin: 0 0 12px 0;
+}
+
+#taskList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.task {
+  background-color: #f7f8fd;
+  border: 1px solid #d9deee;
+  border-left: 5px solid #3f4fb3;
+  border-radius: 8px;
+  padding: 13px 16px;
+  margin-bottom: 10px;
+  font-size: 16px;
+  overflow-wrap: anywhere;         /* long words wrap instead of overflowing */
+}
+
+.task label {
+  display: flex;                   /* checkbox and text aligned in a row */
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.task.completed {
+  border-left-color: #2e9e6b;
+  background-color: #f0faf5;
+}
+
+.task.completed .task-text {
+  text-decoration: line-through;
+  color: #8a90a8;
+}
+
+footer {
+  text-align: center;
+  font-size: 13px;
+  color: #9a9fb8;
+  margin-top: 25px;
+  border-top: 1px solid #e4e8f5;
+  padding-top: 14px;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* ===== Media query: mobile devices (screen width up to 600px) ===== */
+@media (max-width: 600px) {
+
+  body {
+    padding: 15px 10px;
+  }
+
+  .container {
+    padding: 20px 16px;
+    border-radius: 10px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  .description {
+    font-size: 14px;
+  }
+
+  .add-task {
+    flex-direction: column;        /* stack input above the button */
+  }
+
+  #addBtn {
+    width: 100%;                   /* full-width, easy to tap */
+    padding: 14px;
+  }
+
+  .task {
+    font-size: 15px;
+    padding: 12px 12px;
+  }
+}
+
+/* ===== Lab 4 additions: feedback message, error state, counter ===== */
+.message {
+  min-height: 22px;
+  margin: -14px 0 14px 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.message.error {
+  color: #c0392b;
+}
+
+.message.success {
+  color: #2e9e6b;
+}
+
+#taskInput.input-error {
+  border-color: #c0392b;
+  background-color: #fdf2f1;
+}
+
+.counter {
+  margin: 14px 0 0 0;
+  font-size: 14px;
+  color: #6b7190;
+  text-align: right;
+}
